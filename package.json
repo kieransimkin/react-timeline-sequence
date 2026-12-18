@@ -1,6 +1,6 @@
 {
   "name": "react-timeline-sequence",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "React audio timeline and transport with sequence lanes, seeking, zoom and sample-frame loops. https://kieransimkin.co.uk/",
   "keywords": [
     "react",
@@ -18,7 +18,7 @@
     "type": "git",
     "url": "git+https://github.com/kieransimkin/react-timeline-sequence.git"
   },
-  "homepage": "https://kieransimkin.co.uk/danceflow/",
+  "homepage": "https://kieransimkin.co.uk/danceflow/react-timeline-sequence/",
   "bugs": {
     "url": "https://github.com/kieransimkin/react-timeline-sequence/issues"
   },

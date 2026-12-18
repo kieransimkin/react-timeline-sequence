@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2 - 2026-12-18
+
+- Link the package homepage to the dedicated project guide.
+
 ## 0.8.1 - 2026-11-02
 
 - Normalize Git text to LF for identical package-source hashes across Windows and Linux while retaining CRLF for Windows command scripts.
