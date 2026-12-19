@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { TimelineBeatClock } from "./beatClock";
 import type { TimingEvent, TimingKind } from "./timingEdit";
+import type { TimelineNoteEditKind } from "./noteEdit";
 
 export interface TimelineMarker {
   time: number;
@@ -30,6 +31,8 @@ export interface TimelineLyricWord extends TimelineBlock {
 }
 
 export interface TimelineNote extends TimelineBlock {
+  /** Required, unique within the lane, when opting into selection/editing. */
+  id?: string;
   value: number;
 }
 
@@ -50,7 +53,13 @@ export type TimelineLaneContent =
   | { type: "image"; src: string; alt: string; className?: string }
   | { type: "markers"; items: readonly TimelineMarker[] }
   | { type: "blocks"; items: readonly TimelineBlock[] }
-  | { type: "notes"; items: readonly TimelineNote[] }
+  | { type: "notes"; items: readonly TimelineNote[];
+      /** Existing callers keep the logarithmic frequency display. MIDI includes pitch 0. */
+      valueScale?: "frequency" | "midi";
+      /** MIDI edits are controlled: the host persists changes and supplies fresh items. */
+      editable?: boolean; selectedId?: string | null; timeStepSeconds?: number;
+      onSelect?: (id: string) => void;
+      onEdit?: (item: TimelineNote, kind: TimelineNoteEditKind) => void }
   | { type: "curve"; points: readonly TimelinePoint[]; colour?: string }
   | { type: "matrix"; rows: readonly (readonly number[])[] }
   | { type: "summary"; items: readonly TimelineSummaryItem[] }

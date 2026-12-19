@@ -342,3 +342,7 @@ verification value. `git ls-files --eol`, package checks and CI are the evidence
 ## Licence
 
 MIT © Kieran Simkin.
+
+## Controlled MIDI note editing (development)
+
+The shared component now has opt-in MIDI note selection, drag/move/resize and keyboard pitch editing. Existing frequency note lanes retain their original default. The host owns score persistence and revision checks. See [the note editing API and example](docs/note-editing.md). This source feature is not an npm release.

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
-import type { TimelineLaneContent, TimelineNote } from "./types";
+import type { TimelineLaneContent } from "./types";
 import { clamp, formatTimelineTime } from "./time";
 import { TimingLane } from "./TimingLane";
+import { NoteLane } from "./NoteLane";
 
 interface LaneContentProps {
   content: TimelineLaneContent;
@@ -74,22 +75,6 @@ function Matrix({ rows }: Extract<TimelineLaneContent, { type: "matrix" }>) {
   return <canvas ref={ref} className="rts-matrix" aria-hidden="true" />;
 }
 
-function Notes({ items, duration }: { items: readonly TimelineNote[]; duration: number }) {
-  const valid = items.filter(item => Number.isFinite(item.value) && item.value > 0);
-  if (!valid.length) return null;
-  const minLog = Math.log2(Math.max(20, Math.min(...valid.map(item => item.value))));
-  const maxLog = Math.log2(Math.max(100, ...valid.map(item => item.value)));
-  return valid.map((item, index) => {
-    const normalised = (Math.log2(item.value) - minLog) / Math.max(0.01, maxLog - minLog);
-    return <span
-      key={`${item.start}-${index}`}
-      className={`rts-note ${item.className ?? ""}`}
-      style={{ left: position(item.start, duration), width: width(item.start, item.end ?? item.start + 0.12, duration, 0.04), top: `${8 + (1 - normalised) * 72}px` }}
-      title={item.title ?? `${item.label ?? `${item.value.toFixed(1)} Hz`} · ${formatTimelineTime(item.start)}`}
-    />;
-  });
-}
-
 export function LaneContent({ content, duration }: LaneContentProps) {
   switch (content.type) {
     case "waveform":
@@ -111,7 +96,7 @@ export function LaneContent({ content, duration }: LaneContentProps) {
         title={item.title ?? `${item.label ?? ""} · ${formatTimelineTime(item.start)}${item.end ? ` — ${formatTimelineTime(item.end)}` : ""}`}
       >{item.label}</span>)}</>;
     case "notes":
-      return <Notes items={content.items} duration={duration} />;
+      return <NoteLane {...content} duration={duration} />;
     case "curve": {
       const points = content.points.filter(point => Number.isFinite(point.time) && Number.isFinite(point.value));
       if (!points.length) return null;

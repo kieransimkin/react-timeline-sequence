@@ -43,7 +43,8 @@
     "CONTRIBUTING.md",
     "docs/released-viewers.md",
     "docs/lyric-audition.md",
-    "docs/media/"
+    "docs/media/",
+    "docs/note-editing.md"
   ],
   "sideEffects": [
     "**/*.css"
@@ -54,7 +55,8 @@
     "prepare": "npm run build",
     "verify:release": "node scripts/verify-release-version.mjs",
     "test": "vitest run && node --test tests/display.node.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "demo:notes": "vite --host 127.0.0.1 --port 5198 --strictPort --open /examples/note-editing/"
   },
   "peerDependencies": {
     "react": ">=18.0.0",
@@ -64,6 +66,7 @@
     "@types/react": "^19.1.16",
     "@types/react-dom": "^19.1.9",
     "@vitejs/plugin-react": "^5.0.4",
+    "jsdom": "26.1.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "typescript": "^5.9.3",
